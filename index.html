@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Creative Mobile Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+<style>
+:root{
+  --bg1:#fde7f3;
+  --bg2:#e0e7ff;
+  --card:#ffffff;
+  --accent:#f97316;
+  --accent2:#34d399;
+  --fn:#a78bfa;
+  --danger:#fb7185;
+  --text:#374151;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+}
+
+.calc{
+  width:100%;
+  max-width:390px;
+  background:var(--card);
+  border-radius:30px;
+  padding:18px;
+  box-shadow:0 25px 45px rgba(0,0,0,.18);
+}
+
+.header{
+  text-align:center;
+  font-size:22px;
+  font-weight:600;
+  color:#7c3aed;
+  margin-bottom:12px;
+}
+
+.display{
+  background:#f8fafc;
+  border-radius:20px;
+  padding:18px;
+  text-align:right;
+  margin-bottom:16px;
+}
+
+#exp{
+  font-size:14px;
+  color:#9ca3af;
+  min-height:18px;
+}
+
+#res{
+  font-size:34px;
+  color:var(--text);
+  font-weight:700;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+
+button{
+  height:66px;
+  border:none;
+  border-radius:22px;
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+  background:#ffffff;
+  color:var(--text);
+  box-shadow:0 10px 20px rgba(0,0,0,.12);
+  transition:.12s;
+}
+
+button:active{
+  transform:scale(.93);
+}
+
+.op{
+  background:#fff7ed;
+  color:var(--accent);
+}
+
+.eq{
+  background:linear-gradient(135deg,#6ee7b7,#34d399);
+  color:white;
+}
+
+.clr{
+  background:#ffe4e6;
+  color:var(--danger);
+}
+
+.fn{
+  background:#f3e8ff;
+  color:var(--fn);
+}
+</style>
+</head>
+
+<body>
+
+<div class="calc">
+  <div class="header">Smart Calculator ✨</div>
+
+  <div class="display">
+    <div id="exp"></div>
+    <div id="res">0</div>
+  </div>
+
+  <div class="grid">
+    <button class="fn" onclick="func('sin')">sin</button>
+    <button class="fn" onclick="func('cos')">cos</button>
+    <button class="fn" onclick="func('tan')">tan</button>
+    <button class="fn" onclick="func('sqrt')">√</button>
+
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button class="op" onclick="add('/')">÷</button>
+
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button class="op" onclick="add('*')">×</button>
+
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+    <button class="op" onclick="add('-')">−</button>
+
+    <button onclick="add('0')">0</button>
+    <button onclick="add('.')">.</button>
+    <button class="eq" onclick="calculate()">=</button>
+    <button class="op" onclick="add('+')">+</button>
+
+    <button class="fn" onclick="func('log')">log</button>
+    <button class="fn" onclick="func('square')">x²</button>
+    <button class="clr" onclick="clearAll()" style="grid-column:span 2">
+      Clear
+    </button>
+  </div>
+</div>
+
+<script>
+let exp="";
+const expBox=document.getElementById("exp");
+const resBox=document.getElementById("res");
+
+function add(v){
+  exp+=v;
+  expBox.innerText=exp;
+}
+
+function calculate(){
+  try{
+    let r=Function("return "+exp)();
+    resBox.innerText=r;
+    exp=r.toString();
+    expBox.innerText=exp;
+  }catch{
+    resBox.innerText="Error";
+    exp="";
+  }
+}
+
+function func(type){
+  if(!exp) return;
+  let x=parseFloat(exp), r;
+
+  if(type==="sin") r=Math.sin(x);
+  if(type==="cos") r=Math.cos(x);
+  if(type==="tan") r=Math.tan(x);
+  if(type==="sqrt") r=Math.sqrt(x);
+  if(type==="log") r=Math.log10(x);
+  if(type==="square") r=x*x;
+
+  resBox.innerText=r;
+  exp=r.toString();
+  expBox.innerText=exp;
+}
+
+function clearAll(){
+  exp="";
+  expBox.innerText="";
+  resBox.innerText="0";
+}
+</script>
+
+</body>
+</html>
